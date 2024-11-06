@@ -72,7 +72,7 @@
         </Preference>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <SwitchPreference
+    <SwitchPreferenceCompat
         android:order="90"
         android:key="battery_saver_rr_switch"
         android:title="@string/battery_saver_refresh_rate_title"
