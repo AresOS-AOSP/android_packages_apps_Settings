@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.flags.Flags
+import com.android.settings.spa.SpaActivity.Companion.startSpaActivity
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settings.utils.HsuUtils
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
@@ -41,6 +42,7 @@ import com.android.settingslib.spaprivileged.framework.compose.getPlaceholder
 import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.installed
+import com.android.settingslib.spaprivileged.model.app.userId
 import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
 import com.android.settingslib.spaprivileged.template.app.AppListItem
@@ -163,7 +165,19 @@ class AllAppListModel(
             !android.multiuser.Flags.hsuAppManagement() ||
                 HsuUtils.canControlHsuApp(context, record.app)
         AppListItem(
-            onClick = if (enabled) AppInfoSettingsProvider.navigator(app = record.app) else null,
+            onClick =
+                if (enabled) {
+                    {
+                        context.startSpaActivity(
+                            AppInfoSettingsProvider.getRoute(
+                                record.app.packageName,
+                                record.app.userId,
+                            )
+                        )
+                    }
+                } else {
+                    null
+                },
             enabled = enabled,
         )
     }
