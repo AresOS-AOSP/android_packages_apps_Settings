@@ -20,7 +20,9 @@ import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -29,6 +31,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.android.settings.R
 import com.android.settingslib.spa.framework.compose.stateOf
+import com.android.settingslib.spa.framework.util.KEY_DESTINATION
 import com.android.settingslib.spa.testutils.FakeNavControllerWrapper
 import com.android.settingslib.spa.testutils.firstWithTimeoutOrNull
 import com.android.settingslib.spaprivileged.framework.compose.getPlaceholder
@@ -41,10 +44,14 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.any
+import org.mockito.kotlin.argThat
+import org.mockito.kotlin.doNothing
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.spy
 import org.mockito.kotlin.stub
+import org.mockito.kotlin.verify
+import org.mockito.kotlin.whenever
 
 @RunWith(AndroidJUnit4::class)
 class AllAppListTest {
@@ -58,6 +65,7 @@ class AllAppListTest {
     private val context: Context =
         spy(ApplicationProvider.getApplicationContext()) {
             on { packageManager } doReturn packageManager
+            doNothing().whenever(mock).startActivity(any())
         }
 
     @Test
@@ -123,8 +131,8 @@ class AllAppListTest {
 
         composeTestRule.onNodeWithText(LABEL).performClick()
 
-        assertThat(fakeNavControllerWrapper.navigateCalledWith)
-            .isEqualTo("AppInfoSettings/package.name/0")
+        verify(context)
+            .startActivity(argThat { getStringExtra(KEY_DESTINATION) == "AppInfoSettings/package.name/0" })
     }
 
     @Test
@@ -270,14 +278,16 @@ class AllAppListTest {
 
     private fun setItemContent() {
         composeTestRule.setContent {
-            fakeNavControllerWrapper.Wrapper {
-                with(AllAppListModel(context)) {
-                    AppListItemModel(
-                            record = AppRecordWithSize(app = APP),
-                            label = LABEL,
-                            summary = { SUMMARY },
-                        )
-                        .AppItem()
+            CompositionLocalProvider(LocalContext provides context) {
+                fakeNavControllerWrapper.Wrapper {
+                    with(AllAppListModel(context)) {
+                        AppListItemModel(
+                                record = AppRecordWithSize(app = APP),
+                                label = LABEL,
+                                summary = { SUMMARY },
+                            )
+                            .AppItem()
+                    }
                 }
             }
         }
