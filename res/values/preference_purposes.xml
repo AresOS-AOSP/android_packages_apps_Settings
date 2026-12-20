@@ -620,6 +620,18 @@
     <string name="screen_timeout_purpose" translatable="false">Allows users to configure how long the screen stays on before automatically turning off, including options for time-based intervals and intelligent features that monitor usage or attention.</string>
     <string name="battery_saver_screen_purpose" translatable="false">Provides options to save power and extend battery life, including a manual toggle, mode selection between Standard and Extreme, scheduling, and adaptive battery management. Note that either Extreme or Standard mode can be selected, not both. This screen is identical on device with: api_battery_saver_screen</string>
     <string name="battery_saver_screen_purpose_api" translatable="false">Provides options to save power and extend battery life, including a manual toggle, mode selection between Standard and Extreme, scheduling, and adaptive battery management. This screen is identical on device with: battery_saver_screen</string>
+    <string name="battery_saver_group_purpose" translatable="false">battery_saver_group</string>
+    <string name="battery_saver_schedule_category_purpose" translatable="false">battery_saver_schedule_category</string>
+    <string name="adaptive_battery_category_purpose" translatable="false">adaptive_battery_category</string>
+    <string name="adaptive_battery_entry_purpose" translatable="false">Allows users to enable or disable Adaptive Battery, which optimizes app battery usage based on phone usage patterns to extend battery life.</string>
+    <string name="adaptive_battery_illustration_purpose" translatable="false">adaptive_battery_illustration</string>
+    <string name="adaptive_battery_management_enabled_purpose" translatable="false">Whether Adaptive Battery is enabled to optimize battery usage based on app usage patterns.</string>
+    <string name="adaptive_battery_top_intro_purpose" translatable="false">adaptive_battery_top_intro</string>
+    <string name="basic_battery_saver_purpose" translatable="false">Enables Standard Battery Saver mode which limits visual effects and background activity</string>
+    <string name="extreme_battery_saver_purpose" translatable="false">Enables Extreme Battery Saver mode which pauses non-essential apps and notifications</string>
+    <string name="battery_saver_schedule_purpose" translatable="false">Allows users to configure Battery Saver schedules, including automatic activation based on battery percentage and automatic deactivation when charged, as well as managing low-battery notification reminders.</string>
+    <string name="battery_saver_reminder_entry_purpose" translatable="false">battery_saver_reminder_entry</string>
+    <string name="low_power_mode_reminder_enabled_purpose" translatable="false">Whether to receive notification reminders when the battery is low</string>
     <string name="lockscreen_from_display_settings_purpose" translatable="false">Allows users to configure what information and controls are visible on the lock screen and when the screen should wake up.</string>
     <string name="use_wifi_hotspot_purpose" translatable="false">Whether the Wi-Fi hotspot is currently enabled</string>
     <string name="wifi_tether_auto_turn_off_purpose" translatable="false">Whether the hotspot automatically turns off when no devices are connected</string>

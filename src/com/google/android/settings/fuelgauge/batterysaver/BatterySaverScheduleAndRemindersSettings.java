@@ -2,10 +2,9 @@ package com.google.android.settings.fuelgauge.batterysaver;
 
 import android.app.settings.SettingsEnums;
 
+import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
-
-import com.android.settings.R;
 
 public class BatterySaverScheduleAndRemindersSettings extends DashboardFragment {
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =

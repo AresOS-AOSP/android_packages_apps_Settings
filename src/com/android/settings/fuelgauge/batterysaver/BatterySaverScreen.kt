@@ -27,6 +27,13 @@ import com.android.settingslib.metadata.preferencesapi.PreferencesApiScreen.Comp
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.ProvidePreferenceScreen
 import com.android.settingslib.metadata.preferenceHierarchy
+import com.android.settingslib.widget.UntitledPreferenceCategoryMetadata
+import com.google.android.settings.fuelgauge.batterysaver.AdaptiveBatteryScreen
+import com.google.android.settings.fuelgauge.batterysaver.BasicBatterySaverPreference
+import com.google.android.settings.fuelgauge.batterysaver.BatterySaverModeDataStore
+import com.google.android.settings.fuelgauge.batterysaver.BatterySaverScheduleScreen
+import com.google.android.settings.fuelgauge.batterysaver.ExtremeBatterySaverPreference
+import com.google.android.settings.fuelgauge.batterysaver.FlipendoUtils
 import kotlinx.coroutines.CoroutineScope
 
 @ProvidePreferenceScreen(BatterySaverScreen.KEY)
@@ -58,7 +65,34 @@ open class BatterySaverScreen : PreferenceScreenMixin {
     override fun hasCompleteHierarchy() = false
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
-        preferenceHierarchy(context) { +BatterySaverPreference() order -100 }
+        preferenceHierarchy(context) {
+            +BatterySaverPreference() order 10
+            if (FlipendoUtils.isFlipendoInstalled(context)) {
+                +UntitledPreferenceCategoryMetadata(
+                    key = "battery_saver_group",
+                    purpose = R.string.battery_saver_group_purpose,
+                ) order 30 +=
+                    {
+                        val batterySaverModeDataStore = BatterySaverModeDataStore(context)
+                        +BasicBatterySaverPreference(batterySaverModeDataStore)
+                        +ExtremeBatterySaverPreference(batterySaverModeDataStore)
+                    }
+            }
+            +UntitledPreferenceCategoryMetadata(
+                key = "battery_saver_schedule_category",
+                purpose = R.string.battery_saver_schedule_category_purpose,
+            ) order 50 +=
+                {
+                    +BatterySaverScheduleScreen.KEY
+                }
+            +UntitledPreferenceCategoryMetadata(
+                key = "adaptive_battery_category",
+                purpose = R.string.adaptive_battery_category_purpose,
+            ) order 70 +=
+                {
+                    +AdaptiveBatteryScreen.KEY
+                }
+        }
 
     override fun getLaunchIntent(context: Context, metadata: PreferenceMetadata?) =
         makeLaunchIntent(context, BatterySaverSettingsActivity::class.java, metadata?.key)
