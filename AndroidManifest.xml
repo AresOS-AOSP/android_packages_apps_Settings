@@ -3934,6 +3934,34 @@
                 android:value="true" />
         </activity>
 
+        <activity
+            android:name="com.google.android.settings.fuelgauge.batterysaver.AdaptiveBatteryTrampoline"
+            android:label="@string/adaptive_battery_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.settings.fuelgauge.batterysaver.AdaptiveBatteryTrampoline" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                       android:value="@string/menu_key_battery"/>
+            <meta-data android:name="com.android.settings.PRIMARY_PROFILE_CONTROLLED"
+                android:value="true" />
+        </activity>
+
+        <activity
+            android:name="com.google.android.settings.fuelgauge.batterysaver.BatterySaverScheduleTrampoline"
+            android:label="@string/battery_schedule_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.settings.fuelgauge.batterysaver.BatterySaverScheduleTrampoline" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                       android:value="@string/menu_key_battery"/>
+            <meta-data android:name="com.android.settings.PRIMARY_PROFILE_CONTROLLED"
+                android:value="true" />
+        </activity>
+
         <activity android:name=".fuelgauge.BatterySaverModeVoiceActivity"
                 android:label="@string/power_usage_summary_title"
                 android:icon="@drawable/ic_homepage_battery"

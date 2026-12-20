@@ -1,57 +1,42 @@
 package com.google.android.settings.fuelgauge.batterysaver;
 
 import android.content.Context;
-import android.content.IntentFilter;
 import android.provider.Settings;
 
+import com.android.settings.R;
 import com.android.settings.core.TogglePreferenceController;
 
 public class BatterySaverReminderPreferenceController extends TogglePreferenceController {
+    private static final String KEY_LOW_POWER_MODE_REMINDER_ENABLED =
+            "low_power_mode_reminder_enabled";
+
+    public BatterySaverReminderPreferenceController(Context context, String key) {
+        super(context, key);
+    }
+
     @Override
     public int getAvailabilityStatus() {
         return AVAILABLE;
     }
 
     @Override
-    public Class getBackgroundWorkerClass() {
-        return super.getBackgroundWorkerClass();
-    }
-
-    @Override
-    public IntentFilter getIntentFilter() {
-        return super.getIntentFilter();
-    }
-
-    @Override
-    public boolean hasAsyncUpdate() {
-        return super.hasAsyncUpdate();
-    }
-
-    @Override
-    public boolean useDynamicSliceSummary() {
-        return super.useDynamicSliceSummary();
-    }
-
-    public BatterySaverReminderPreferenceController(Context context, String str) {
-        super(context, str);
-    }
-
-    @Override
     public boolean isChecked() {
         return Settings.Global.getInt(
-                        this.mContext.getContentResolver(), "low_power_mode_reminder_enabled", 1)
+                        mContext.getContentResolver(), KEY_LOW_POWER_MODE_REMINDER_ENABLED, 1)
                 == 1;
     }
 
     @Override
-    public boolean setChecked(boolean z) {
+    public boolean setChecked(boolean isChecked) {
         Settings.Global.putInt(
-                this.mContext.getContentResolver(), "low_power_mode_reminder_enabled", z ? 1 : 0);
+                mContext.getContentResolver(),
+                KEY_LOW_POWER_MODE_REMINDER_ENABLED,
+                isChecked ? 1 : 0);
         return true;
     }
 
     @Override
     public int getSliceHighlightMenuRes() {
-        return com.android.settings.R.string.menu_key_battery;
+        return R.string.menu_key_battery;
     }
 }
