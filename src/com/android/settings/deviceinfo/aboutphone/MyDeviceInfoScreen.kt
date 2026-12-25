@@ -25,8 +25,9 @@ import androidx.fragment.app.Fragment
 import com.android.settings.R
 import com.android.settings.Settings.MyDeviceInfoActivity
 import com.android.settings.core.PreferenceScreenMixin
+import com.android.settings.deviceinfo.firmwareversion.AboutPhoneInfoPreference
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionScreen
-import com.android.settings.deviceinfo.hardwareinfo.HardwareInfoScreen
+import com.android.settings.deviceinfo.firmwareversion.LineageVersionDetailPreference
 import com.android.settings.deviceinfo.imei.ImeiPreference
 import com.android.settings.deviceinfo.imei.getImeiList
 import com.android.settings.deviceinfo.simstatus.SimEidPreference
@@ -85,13 +86,22 @@ open class MyDeviceInfoScreen :
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {
+            +AboutPhoneInfoPreference()
+            +PreferenceCategory(
+                key = BASIC_INFO_CATEGORY,
+                purpose = R.string.basic_info_category_purpose,
+                title = R.string.my_device_info_basic_info_category_title,
+            ) +=
+                {
+                    +FirmwareVersionScreen.KEY order 1
+                    +LineageVersionDetailPreference() order 2
+                }
             +PreferenceCategory(
                 key = DEVICE_DETAIL_CATEGORY,
                 purpose = R.string.device_detail_category_purpose,
                 title = R.string.my_device_info_device_details_category_title,
             ) +=
                 {
-                    +HardwareInfoScreen.KEY order 30
                     addAsync(coroutineScope, Dispatchers.Default) {
                         +SimEidPreference(context) order 31
                     }
@@ -100,7 +110,6 @@ open class MyDeviceInfoScreen :
                     for (i in 0 until activeModemCount) {
                         +ImeiPreference(context, i, activeModemCount, imeiList) order (i + 33)
                     }
-                    +FirmwareVersionScreen.KEY order 42
                 }
         }
 
@@ -109,6 +118,7 @@ open class MyDeviceInfoScreen :
     companion object {
         const val KEY = "my_device_info_pref_screen"
 
+        internal const val BASIC_INFO_CATEGORY = "basic_info_category"
         internal const val DEVICE_DETAIL_CATEGORY = "device_detail_category"
     }
 }

@@ -191,4 +191,15 @@
     <string name="face_enrolling_close_to_continue">Fold phone during setup</string>
     <string name="face_enrolling_close_to_continue_description">The phone must be folded to set up or use Face Unlock</string>
     <string name="face_enrolling_do_it_later">Do it later</string>
+
+    <!-- Model and Hardware -->
+    <string name="ares_version">AresOS version</string>
+    <string name="ares_device_title">Device</string>
+    <string name="ares_processor_code_title">Processor</string>
+    <string name="ares_memory_title">Storage / Memory</string>
+    <string name="ares_battery_type_title">Battery</string>
+    <string name="ares_screen_title">Screen</string>
+    <string name="ares_phone_preview_description">Device wallpaper preview</string>
+    <string name="ares_phone_info_memory_summary" translatable="false">%1$s / %2$s</string>
+    <string name="ares_phone_info_screen_summary" translatable="false">%1$d x %2$d, %3$d Hz</string>
 </resources>
