@@ -4,4 +4,8 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <color name="homepage_surface_canvas">@color/legacy_settingslib_materialColorSurfaceContainer</color>
+    <color name="homepage_surface_group">@color/settingslib_materialColorSurfaceBright</color>
+    <color name="homepage_surface_search">@color/settingslib_materialColorSurfaceContainerHighest</color>
+    <color name="homepage_surface_selected">@color/settingslib_materialColorSecondaryContainer</color>
 </resources>

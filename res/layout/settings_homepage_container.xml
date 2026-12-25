@@ -32,7 +32,6 @@
             android:id="@+id/homepage_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="-8dp"
             android:orientation="vertical">
 
             <FrameLayout
@@ -53,6 +52,7 @@
                 android:id="@+id/main_content"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:paddingBottom="24dp"
                 android:animateLayoutChanges="true"/>
 
         </LinearLayout>
@@ -69,12 +69,54 @@
             android:id="@+id/app_bar_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:paddingTop="@dimen/search_bar_container_top_padding"
-            android:paddingBottom="@dimen/settingslib_expressive_space_extrasmall4"
+            android:paddingBottom="10dp"
             android:paddingStart="?android:attr/listPreferredItemPaddingStart"
             android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
             android:background="?android:attr/colorBackground">
+
+            <LinearLayout
+                android:id="@+id/homepage_title_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="4dp"
+                android:paddingEnd="2dp"
+                android:paddingBottom="10dp">
+
+                <TextView
+                    android:id="@+id/homepage_header_title"
+                    style="@style/TextAppearance.HomepageTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_label"
+                    android:maxLines="1"
+                    android:ellipsize="end"/>
+
+                <FrameLayout
+                    android:id="@+id/homepage_google_button"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone"
+                    android:background="@drawable/homepage_circle_bg"
+                    android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/homepage_google_description">
+
+                    <ImageView
+                        android:id="@+id/homepage_google_icon"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_gravity="center"
+                        android:scaleType="fitCenter"
+                        android:importantForAccessibility="no"/>
+                </FrameLayout>
+            </LinearLayout>
 
             <include layout="@layout/search_bar"/>
 

@@ -204,7 +204,7 @@
         <!-- Homepage should follow device default design, the values is same as device default theme.-->
         <item name="android:navigationBarColor">@android:color/white</item>
         <item name="android:statusBarColor">?attr/colorPrimaryDark</item>
-        <item name="android:colorBackground">@color/legacy_settingslib_materialColorSurfaceContainer</item>
+        <item name="android:colorBackground">@color/homepage_surface_canvas</item>
     </style>
 
     <style name="Theme.Settings.Home.NoAnimation">

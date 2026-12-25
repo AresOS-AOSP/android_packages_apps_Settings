@@ -34,6 +34,7 @@ import android.view.WindowInsets;
 import android.view.WindowManager;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.fragment.app.Fragment;
 import androidx.preference.Preference;
@@ -70,12 +71,27 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     private static final String TAG = "TopLevelSettings";
     private static final String SAVED_HIGHLIGHT_MIXIN = "highlight_mixin";
     private static final String PREF_KEY_SUPPORT = "top_level_support";
+    private static final String KEY_ACCOUNT_CATEGORY = "top_level_account_category";
+    private static final String KEY_ABOUT_DEVICE = "top_level_about_device";
+    private static final String KEY_GOOGLE_TILE = "top_level_google";
+    private static final String KEY_WELLBEING_TILE = "top_level_wellbeing";
+    private static final String KEY_BACKUP_TILE = "backup_or_restore_settings_keyhint";
+    private static final String COMP_GOOGLE_SETTINGS =
+            "com.google.android.gms.app.settings.GoogleSettingsIALink";
+    private static final String COMP_GOOGLE_SETTINGS_DYNAMIC =
+            "com.google.android.gms.app.settings.GoogleSettingsIALinkDynamic";
+    private static final String COMP_WELLBEING_SETTINGS =
+            "com.google.android.apps.wellbeing.settings.TopLevelSettingsActivity";
+    private static final String COMP_BACKUP_SETTINGS =
+            "com.google.android.gms.backup.component.BackupOrRestoreSettingsActivity";
 
     private boolean mIsEmbeddingActivityEnabled;
     private TopLevelHighlightMixin mHighlightMixin;
     private int mPaddingHorizontal;
     private boolean mScrollNeeded = true;
     private boolean mFirstStarted = true;
+    private boolean mHasAccountTile;
+    @Nullable private Tile mAccountTile;
     private ActivityEmbeddingController mActivityEmbeddingController;
 
     public TopLevelSettings() {
@@ -190,6 +206,15 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                     getContext());
         }
         super.onStart();
+        if (getPreferenceScreenResId() == R.xml.top_level_settings_expressive) {
+            final Preference aboutPref = findPreference(KEY_ABOUT_DEVICE);
+            if (aboutPref != null && getContext() != null) {
+                HomepageHeaderHelper.bindDevicePreference(getContext(), aboutPref);
+            }
+        }
+        if (mAccountTile != null && getActivity() instanceof SettingsHomepageActivity activity) {
+            HomepageHeaderHelper.bindAccountTile(activity, mAccountTile);
+        }
     }
 
     void setDefaultHighlightIfNeeded() {
@@ -349,6 +374,63 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     @Override
     protected Preference createPreference(Tile tile) {
         return new HomepagePreference(getPrefContext());
+    }
+
+    @Override
+    protected boolean displayTile(Tile tile) {
+        final String tileKey = getTileKey(tile);
+        final String componentName = tile.getComponentName();
+        if (TextUtils.equals(tile.getGroupKey(), KEY_ACCOUNT_CATEGORY)) {
+            if (isGoogleAccountTile(tileKey, componentName)) {
+                mHasAccountTile = true;
+                mAccountTile = tile;
+                if (getActivity() instanceof SettingsHomepageActivity activity) {
+                    HomepageHeaderHelper.bindAccountTile(activity, tile);
+                }
+            }
+            return false;
+        }
+        if (isSuppressedHomepageTile(tileKey, componentName)) {
+            return false;
+        }
+        return super.displayTile(tile);
+    }
+
+    @Nullable
+    private String getTileKey(Tile tile) {
+        final Context context = getContext();
+        return context != null ? tile.getKey(context) : null;
+    }
+
+    private static boolean isGoogleAccountTile(
+            @Nullable String tileKey, @Nullable String componentName) {
+        return TextUtils.equals(tileKey, KEY_GOOGLE_TILE)
+                || TextUtils.equals(componentName, COMP_GOOGLE_SETTINGS)
+                || TextUtils.equals(componentName, COMP_GOOGLE_SETTINGS_DYNAMIC);
+    }
+
+    private static boolean isSuppressedHomepageTile(
+            @Nullable String tileKey, @Nullable String componentName) {
+        return TextUtils.equals(tileKey, KEY_WELLBEING_TILE)
+                || TextUtils.equals(componentName, COMP_WELLBEING_SETTINGS)
+                || TextUtils.equals(tileKey, KEY_BACKUP_TILE)
+                || TextUtils.equals(componentName, COMP_BACKUP_SETTINGS);
+    }
+
+    @Override
+    protected void refreshDashboardTiles(final String tag) {
+        mHasAccountTile = false;
+        super.refreshDashboardTiles(tag);
+        if (!mHasAccountTile) {
+            mAccountTile = null;
+            if (getActivity() instanceof SettingsHomepageActivity activity) {
+                HomepageHeaderHelper.clearAccountTile(activity);
+            }
+        }
+        final PreferenceCategory accountCategory = findPreference(KEY_ACCOUNT_CATEGORY);
+        if (accountCategory != null) {
+            accountCategory.setVisible(accountCategory.getPreferenceCount() > 0);
+        }
     }
 
     void reloadHighlightMenuKey() {

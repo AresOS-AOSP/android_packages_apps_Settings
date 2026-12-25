@@ -14,4 +14,19 @@
     <string name="ares_phone_preview_description">Device wallpaper preview</string>
     <string name="ares_phone_info_memory_summary" translatable="false">%1$s / %2$s</string>
     <string name="ares_phone_info_screen_summary" translatable="false">%1$d x %2$d, %3$d Hz</string>
+
+    <string name="homepage_category_connectivity">Connectivity</string>
+    <string name="homepage_category_appearance_sound">Appearance &amp; sound</string>
+    <string name="homepage_category_device_system">Device &amp; system</string>
+    <string name="homepage_category_security_accounts">Security, privacy &amp; safety</string>
+    <string name="homepage_category_support">Accessibility &amp; help</string>
+    <string name="homepage_google_description">Google</string>
+    <string name="homepage_device_android_format" translatable="false">Android %1$s</string>
+    <string name="wellbeing_title">Digital wellbeing</string>
+    <string name="wellbeing_summary">Screen time, app timers &amp; focus</string>
+    <string name="backup_title">Backup</string>
+    <string name="backup_summary">Back up data or transfer from a device</string>
+    <string name="menu_key_wellbeing" translatable="false">top_level_wellbeing</string>
+    <string name="menu_key_backup" translatable="false">top_level_backup</string>
+    <string name="accounts_summary">Added accounts &amp; auto-sync</string>
 </resources>

@@ -23,6 +23,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.util.SparseArray;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.DrawableRes;
@@ -225,10 +226,15 @@ public class HighlightableTopLevelPreferenceAdapter extends RoundCornerPreferenc
             // homepage preference title should change text appearance when it's selected
             TextView title = v.findViewById(android.R.id.title);
             if (title != null) {
-                ColorStateList currentColor = title.getTextColors();
                 title.setTextAppearance(context,
                         R.style.TextAppearance_SettingsLib_TitleMedium_Emphasized);
-                title.setTextColor(currentColor);
+                title.setTextColor(context.getColor(
+                        R.color.settingslib_materialColorOnSecondaryContainer));
+            }
+            ImageView chevron = v.findViewById(com.android.settings.R.id.homepage_chevron);
+            if (chevron != null) {
+                chevron.setImageTintList(ColorStateList.valueOf(context.getColor(
+                        R.color.settingslib_materialColorOnSecondaryContainer)));
             }
         }
     }
@@ -242,9 +248,13 @@ public class HighlightableTopLevelPreferenceAdapter extends RoundCornerPreferenc
             // recover homepage preference title when it's unselected
             TextView title = v.findViewById(android.R.id.title);
             if (title != null) {
-                ColorStateList currentColor = title.getTextColors();
                 title.setTextAppearance(context, R.style.TextAppearance_SettingsLib_TitleMedium);
-                title.setTextColor(currentColor);
+                title.setTextColor(context.getColor(R.color.settingslib_materialColorOnSurface));
+            }
+            ImageView chevron = v.findViewById(com.android.settings.R.id.homepage_chevron);
+            if (chevron != null) {
+                chevron.setImageTintList(ColorStateList.valueOf(context.getColor(
+                        R.color.settingslib_materialColorOnSurfaceVariant)));
             }
         }
     }
