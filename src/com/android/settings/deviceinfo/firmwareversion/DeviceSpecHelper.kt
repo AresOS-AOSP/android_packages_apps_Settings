@@ -19,7 +19,6 @@ import android.os.Build
 import android.os.FileUtils
 import android.os.SystemProperties
 import android.os.storage.StorageManager
-import android.provider.Settings
 import android.text.format.Formatter
 import android.view.Display
 import android.view.View
@@ -33,7 +32,6 @@ import com.android.settings.deviceinfo.hardwareinfo.HardwareInfoFragment
 import com.android.settings.slices.Sliceable
 import com.android.settingslib.fuelgauge.BatteryUtils
 import com.android.settingslib.utils.ThreadUtils
-import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.ceil
 import kotlin.math.max
@@ -89,6 +87,22 @@ object DeviceSpecHelper {
                 }
                 bindSpecs(root, specs)
                 setupCardActions(root, specs)
+            }
+
+            val remoteSoc = SocNameResolver.fetchIfNeeded(appContext)
+            if (!remoteSoc.isNullOrBlank() && remoteSoc != specs.processor) {
+                val updatedSpecs = specs.copy(processor = remoteSoc)
+                ThreadUtils.postOnMainThread {
+                    if (root.getTag(R.id.ares_phone_info_card) != generation) {
+                        return@postOnMainThread
+                    }
+                    bindRow(
+                        root.findViewById(R.id.processor_code_title),
+                        root.findViewById(R.id.processor_code_message),
+                        updatedSpecs.processor,
+                    )
+                    setupCardActions(root, updatedSpecs)
+                }
             }
         }
     }
@@ -185,7 +199,7 @@ object DeviceSpecHelper {
     private fun loadSpecs(context: Context): DeviceSpecs =
         DeviceSpecs(
             deviceName = getDeviceName(context),
-            processor = getProcessorInfo(),
+            processor = SocNameResolver.resolveImmediate(context),
             memory = getMemoryInfo(context),
             battery = getBatteryCapacity(context),
             screen = getScreenInfo(context),
@@ -194,7 +208,7 @@ object DeviceSpecHelper {
     private val STANDARD_RAM_TIERS_GB = intArrayOf(1, 2, 3, 4, 6, 8, 12, 16, 24, 32)
 
     private fun getDeviceName(context: Context): String? {
-        val baseName = getBaseDeviceName(context) ?: return null
+        val baseName = SocNameResolver.resolveDeviceMarketingName(context) ?: return null
         val codename = SystemProperties.get("ro.product.device")
             .trim()
             .ifEmpty { Build.DEVICE?.trim().orEmpty() }
@@ -204,46 +218,6 @@ object DeviceSpecHelper {
             baseName
         }
     }
-
-    private fun getBaseDeviceName(context: Context): String? {
-        val marketName = SystemProperties.get("ro.product.marketname").trim()
-        if (marketName.isNotEmpty()) {
-            return marketName
-        }
-        val deviceName = Settings.Global.getString(
-            context.contentResolver,
-            Settings.Global.DEVICE_NAME,
-        )?.trim()
-        if (!deviceName.isNullOrEmpty()) {
-            return deviceName
-        }
-        return Build.MODEL?.takeIf { it.isNotBlank() }
-    }
-
-    private fun getProcessorInfo(): String? {
-        val candidates = listOf(
-            Build.SOC_MODEL,
-            SystemProperties.get("ro.soc.model"),
-            SystemProperties.get("ro.board.platform"),
-            readCpuInfoHardware(),
-            Build.HARDWARE,
-        )
-        return candidates
-            .mapNotNull { it?.trim() }
-            .firstOrNull { it.isNotEmpty() && !it.equals(Build.UNKNOWN, ignoreCase = true) }
-    }
-
-    private fun readCpuInfoHardware(): String? =
-        try {
-            File("/proc/cpuinfo").useLines { lines ->
-                lines.firstOrNull { it.startsWith("Hardware") }
-                    ?.substringAfter(':')
-                    ?.trim()
-                    ?.takeIf { it.isNotEmpty() }
-            }
-        } catch (_: Exception) {
-            null
-        }
 
     private fun getMemoryInfo(context: Context): String? {
         val storageBytes = getTotalStorageBytes(context)
