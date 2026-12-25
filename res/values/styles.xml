@@ -337,9 +337,9 @@
 
     <style name="TextAppearance.SearchBar">
         <item name="android:layout_gravity">center</item>
-        <item name="android:fontFamily">@*android:string/config_headlineFontFamily</item>
+        <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
         <item name="android:textSize">@dimen/search_bar_text_size</item>
-        <item name="android:textColor">@color/materialColorOnSurfaceVariant</item>
+        <item name="android:textColor">@color/settingslib_materialColorOnSurfaceVariant</item>
         <item name="android:singleLine">true</item>
     </style>
 
@@ -589,10 +589,9 @@
 
     <style name="SearchBarStyle_v2">
         <item name="android:theme">@style/Theme.MaterialComponents.DayNight</item>
-        <item name="cardCornerRadius">40dp</item>
+        <item name="cardCornerRadius">@dimen/search_bar_corner_radius</item>
         <item name="cardElevation">0dp</item>
-        <item name="strokeWidth">1dp</item>
-        <item name="strokeColor">@color/settingslib_materialColorOutlineVariant</item>
+        <item name="strokeWidth">0dp</item>
     </style>
 
     <style name="ConditionCardBorderlessButton"

@@ -4,4 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <dimen name="homepage_group_corner_radius">16dp</dimen>
+    <dimen name="homepage_row_min_height">60dp</dimen>
+    <dimen name="homepage_icon_size">36dp</dimen>
 </resources>

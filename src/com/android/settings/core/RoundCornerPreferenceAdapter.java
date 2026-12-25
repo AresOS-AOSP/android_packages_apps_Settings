@@ -28,8 +28,7 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceViewHolder;
 
-import com.android.settingslib.widget.SettingsThemeHelper;
-import com.android.settingslib.widget.theme.R;
+import com.android.settings.R;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -83,33 +82,25 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
         if (((CornerType & ROUND_CORNER_TOP) != 0) && ((CornerType & ROUND_CORNER_BOTTOM) == 0)) {
             // the first
             return isSelected
-                    ? SettingsThemeHelper.isExpressiveTheme(mPreferenceGroup.getContext())
-                            ? R.drawable.settingslib_round_background_top_selected
-                            : com.android.settings.R.drawable.round_background_top_selected
-                    : R.drawable.settingslib_round_background_top;
+                    ? R.drawable.homepage_item_background_top_selected
+                    : R.drawable.homepage_item_background_top;
         } else if (((CornerType & ROUND_CORNER_BOTTOM) != 0)
                 && ((CornerType & ROUND_CORNER_TOP) == 0)) {
             // the last
             return isSelected
-                    ? SettingsThemeHelper.isExpressiveTheme(mPreferenceGroup.getContext())
-                            ? R.drawable.settingslib_round_background_bottom_selected
-                            : com.android.settings.R.drawable.round_background_bottom_selected
-                    : R.drawable.settingslib_round_background_bottom;
+                    ? R.drawable.homepage_item_background_bottom_selected
+                    : R.drawable.homepage_item_background_bottom;
         } else if (((CornerType & ROUND_CORNER_TOP) != 0)
                 && ((CornerType & ROUND_CORNER_BOTTOM) != 0)) {
             // the only one preference
             return isSelected
-                    ? SettingsThemeHelper.isExpressiveTheme(mPreferenceGroup.getContext())
-                            ? R.drawable.settingslib_round_background_selected
-                            : com.android.settings.R.drawable.round_background_selected
-                    : R.drawable.settingslib_round_background;
+                    ? R.drawable.homepage_item_background_single_selected
+                    : R.drawable.homepage_item_background_single;
         } else {
             // in the center
             return isSelected
-                    ? SettingsThemeHelper.isExpressiveTheme(mPreferenceGroup.getContext())
-                            ? R.drawable.settingslib_round_background_center_selected
-                            : com.android.settings.R.drawable.round_background_center_selected
-                    : R.drawable.settingslib_round_background_center;
+                    ? R.drawable.homepage_item_background_center_selected
+                    : R.drawable.homepage_item_background_center;
         }
     }
 
@@ -121,47 +112,28 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
 
     private void mappingPreferenceGroup(List<Integer> visibleList, PreferenceGroup group) {
         int groupSize = group.getPreferenceCount();
-        int firstVisible = 0;
-        int lastVisible = 0;
+        int prevChildIndex = -1;
         for (int i = 0; i < groupSize; i++) {
             Preference pref = group.getPreference(i);
             if (!pref.isVisible()) {
                 continue;
             }
 
-            //the first visible preference.
-            Preference firstVisiblePref = group.getPreference(firstVisible);
-            if (!firstVisiblePref.isVisible()) {
-                firstVisible = i;
-            }
-
-            int value = 0;
-            if (group instanceof PreferenceCategory) {
-                if (pref instanceof PreferenceCategory) {
-                    visibleList.add(value);
-                    mappingPreferenceGroup(visibleList, (PreferenceCategory) pref);
+            if (pref instanceof PreferenceCategory) {
+                visibleList.add(0);
+                mappingPreferenceGroup(visibleList, (PreferenceCategory) pref);
+            } else if (group instanceof PreferenceCategory) {
+                int value = ROUND_CORNER_CENTER | ROUND_CORNER_BOTTOM;
+                if (prevChildIndex < 0) {
+                    value |= ROUND_CORNER_TOP;
                 } else {
-                    if (i == firstVisible) {
-                        value |= ROUND_CORNER_TOP;
-                    }
-
-                    value |= ROUND_CORNER_BOTTOM;
-                    if (i > lastVisible) {
-                        // the last
-                        int lastIndex = visibleList.size() - 1;
-                        int newValue = visibleList.get(lastIndex) & ~ROUND_CORNER_BOTTOM;
-                        visibleList.set(lastIndex, newValue);
-                        lastVisible = i;
-                    }
-
-                    value |= ROUND_CORNER_CENTER;
-                    visibleList.add(value);
+                    int prevValue = visibleList.get(prevChildIndex) & ~ROUND_CORNER_BOTTOM;
+                    visibleList.set(prevChildIndex, prevValue);
                 }
-            } else {
+                prevChildIndex = visibleList.size();
                 visibleList.add(value);
-                if (pref instanceof PreferenceCategory) {
-                    mappingPreferenceGroup(visibleList, (PreferenceCategory) pref);
-                }
+            } else {
+                visibleList.add(0);
             }
         }
     }

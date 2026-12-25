@@ -4,4 +4,17 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <style name="TextAppearance.HomepageTitle">
+        <item name="android:fontFamily">@*android:string/config_headlineFontFamilyMedium</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="android:textColor">@color/settingslib_materialColorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.HomepageCategoryLabel">
+        <item name="android:fontFamily">@*android:string/config_headlineFontFamilyMedium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.03</item>
+        <item name="android:textColor">@color/settingslib_materialColorPrimary</item>
+    </style>
 </resources>
